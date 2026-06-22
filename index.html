@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Savor — Fine Dining Restaurant</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="logo">Sav<span>or</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reservation">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#reservation" class="btn btn-primary">Reserve a Table</a>
+    <button class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#reservation" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-tag">🍽️ Est. 2010 · Fine Dining</span>
+    <h1>Experience the Art of <span>Fine Dining</span></h1>
+    <p>Indulge in a culinary journey crafted with the finest seasonal ingredients, bold flavors, and timeless elegance in every bite.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary">Explore Menu <i class="fas fa-arrow-right"></i></a>
+      <a href="#reservation" class="btn btn-outline">Book a Table</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>15+</strong><span>Years Experience</span></div>
+      <div class="stat"><strong>120+</strong><span>Signature Dishes</span></div>
+      <div class="stat"><strong>4.9★</strong><span>Guest Rating</span></div>
+      <div class="stat"><strong>50K+</strong><span>Happy Guests</span></div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-down"><i class="fas fa-chevron-down"></i></a>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-img">
+        <div class="about-img-placeholder">🍴</div>
+      </div>
+      <div class="about-badge">
+        <strong>15+</strong>
+        <span>Years of Excellence</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-tag">Our Story</span>
+      <h2 class="section-title">Passion for <span>Food & Flavor</span></h2>
+      <p class="section-sub">Founded in 2010, Savor has been a beacon of culinary artistry. Our chefs source only the finest local and seasonal ingredients to craft dishes that tell a story with every bite.</p>
+      <div class="about-features">
+        <div class="feature-item"><i class="fas fa-leaf"></i><span>Farm-to-Table</span></div>
+        <div class="feature-item"><i class="fas fa-award"></i><span>Award-Winning Chef</span></div>
+        <div class="feature-item"><i class="fas fa-wine-glass-alt"></i><span>Curated Wine List</span></div>
+        <div class="feature-item"><i class="fas fa-star"></i><span>Michelin Recommended</span></div>
+        <div class="feature-item"><i class="fas fa-fire"></i><span>Wood-Fire Kitchen</span></div>
+        <div class="feature-item"><i class="fas fa-heart"></i><span>Made with Love</span></div>
+      </div>
+      <a href="#menu" class="btn btn-dark" style="margin-top: 32px;">View Our Menu <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section menu-section" id="menu">
+  <div class="menu-header">
+    <span class="section-tag">Our Menu</span>
+    <h2 class="section-title">Crafted with <span>Passion</span></h2>
+    <p class="section-sub">Each dish is a masterpiece — prepared fresh daily using seasonal ingredients and time-honored techniques.</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="filterMenu('all', this)">All</button>
+    <button class="menu-tab" onclick="filterMenu('starters', this)">Starters</button>
+    <button class="menu-tab" onclick="filterMenu('mains', this)">Main Course</button>
+    <button class="menu-tab" onclick="filterMenu('desserts', this)">Desserts</button>
+    <button class="menu-tab" onclick="filterMenu('drinks', this)">Drinks</button>
+  </div>
+  <div class="menu-grid">
+
+    <div class="menu-card" data-cat="starters">
+      <div class="menu-img cat-starters"><span class="menu-badge">Chef's Pick</span>🥗</div>
+      <div class="menu-info">
+        <h4>Truffle Arancini</h4>
+        <p>Crispy risotto balls with black truffle, parmesan and fresh herbs, served with aioli.</p>
+        <div class="menu-footer">
+          <span class="menu-price">$18</span>
+          <button class="menu-order">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="starters">
+      <div class="menu-img cat-starters">🍤</div>
+      <div class="menu-info">
+        <h4>Seared Scallops</h4>
+        <p>Pan-seared scallops on cauliflower purée with crispy pancetta and micro greens.</p>
+        <div class="menu-footer">
+          <span class="menu-price">$24</span>
+          <button class="menu-order">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="mains">
+      <div class="menu-img cat-mains"><span class="menu-badge">Popular</span>🥩</div>
+      <div class="menu-info">
+        <h4>Wagyu Ribeye</h4>
+        <p>Grade A5 Wagyu with roasted garlic mash, seasonal vegetables and red wine jus.</p>
+        <div class="menu-footer">
+          <span class="menu-price">$85</span>
+          <button class="menu-order">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="mains">
+      <div class="menu-img cat-mains">🐟</div>
+      <div class="menu-info">
+        <h4>Pan-Seared Salmon</h4>
+        <p>Atlantic salmon with lemon beurre blanc, asparagus and saffron risotto.</p>
+        <div class="menu-footer">
+          <span class="menu-price">$42</span>
+          <button class="menu-order">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="mains">
+      <div class="menu-img cat-mains"><span class="menu-badge">Signature</span>🍝</div>
+      <div class="menu-info">
+        <h4>Black Truffle Pasta</h4>
+        <p>Handmade tagliatelle with black truffle, aged parmesan and extra virgin olive oil.</p>
+        <div class="menu-footer">
+          <span class="menu-price">$38</span>
+          <button class="menu-order">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="desserts">
+      <div class="menu-img cat-desserts">🍮</div>
+      <div class="menu-info">
+        <h4>Crème Brûlée</h4>
+        <p>Classic vanilla bean custard with a perfectly caramelized sugar crust.</p>
+        <div class="menu-footer">
+          <span class="menu-price">$14</span>
+          <button class="menu-order">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="desserts">
+      <div class="menu-img cat-desserts"><span class="menu-badge">New</span>🍫</div>
+      <div class="menu-info">
+        <h4>Lava Chocolate Cake</h4>
+        <p>Warm dark chocolate fondant with vanilla bean ice cream and raspberry coulis.</p>
+        <div class="menu-footer">
+          <span class="menu-price">$16</span>
+          <button class="menu-order">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="drinks">
+      <div class="menu-img cat-drinks">🍷</div>
+      <div class="menu-info">
+        <h4>Sommelier Selection</h4>
+        <p>Curated glass of the day's finest red or white, paired to your meal.</p>
+        <div class="menu-footer">
+          <span class="menu-price">$22</span>
+          <button class="menu-order">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="drinks">
+      <div class="menu-img cat-drinks">🍹</div>
+      <div class="menu-info">
+        <h4>Craft Cocktails</h4>
+        <p>Seasonal house-crafted cocktails with fresh-pressed juices and premium spirits.</p>
+        <div class="menu-footer">
+          <span class="menu-price">$18</span>
+          <button class="menu-order">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CHEF'S SPECIALS -->
+<section class="specials" id="specials">
+  <div class="specials-inner">
+    <div class="specials-text">
+      <span class="section-tag">Chef's Specials</span>
+      <h2 class="section-title">Why Guests <span>Love Us</span></h2>
+      <p class="section-sub">Every visit is a carefully curated experience designed to delight all your senses.</p>
+      <div class="specials-list">
+        <div class="special-item">
+          <div class="special-icon"><i class="fas fa-fire-alt"></i></div>
+          <div class="special-info">
+            <h4>Live Wood-Fire Cooking</h4>
+            <p>Watch our chefs in action at the open kitchen</p>
+          </div>
+        </div>
+        <div class="special-item">
+          <div class="special-icon"><i class="fas fa-seedling"></i></div>
+          <div class="special-info">
+            <h4>Seasonal Ingredients</h4>
+            <p>Locally sourced, fresh from farm to your plate</p>
+          </div>
+        </div>
+        <div class="special-item">
+          <div class="special-icon"><i class="fas fa-wine-bottle"></i></div>
+          <div class="special-info">
+            <h4>500+ Wine Cellar</h4>
+            <p>Hand-selected wines from 30+ countries</p>
+          </div>
+        </div>
+        <div class="special-item">
+          <div class="special-icon"><i class="fas fa-concierge-bell"></i></div>
+          <div class="special-info">
+            <h4>White Glove Service</h4>
+            <p>Attentive, personalized hospitality every visit</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="specials-visual">
+      <div class="special-card">
+        <div class="card-emoji">🥩</div>
+        <h5>Wagyu Collection</h5>
+        <span>Premium Cuts</span>
+      </div>
+      <div class="special-card">
+        <div class="card-emoji">🦞</div>
+        <h5>Seafood Tower</h5>
+        <span>Market Fresh</span>
+      </div>
+      <div class="special-card">
+        <div class="card-emoji">🍷</div>
+        <h5>Wine Pairing</h5>
+        <span>Sommelier Guide</span>
+      </div>
+      <div class="special-card">
+        <div class="card-emoji">🎂</div>
+        <h5>Tasting Menu</h5>
+        <span>7-Course Journey</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery" id="gallery">
+  <div class="gallery-header">
+    <span class="section-tag">Gallery</span>
+    <h2 class="section-title">A Feast for <span>Your Eyes</span></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🍽️</div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🥩</div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🍷</div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🦞</div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🍮</div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials" id="testimonials">
+  <div class="testimonials-header">
+    <span class="section-tag">Reviews</span>
+    <h2 class="section-title">What Our <span>Guests Say</span></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"An absolutely unforgettable dining experience. The Wagyu ribeye was the best steak I've ever had, and the service was impeccable. Savor is in a class of its own."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JM</div>
+        <div class="author-info">
+          <h5>James Morrison</h5>
+          <span>Food Critic · New York Times</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"We celebrated our anniversary here and it couldn't have been more perfect. The tasting menu was a revelation — every course better than the last. Simply stunning."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SL</div>
+        <div class="author-info">
+          <h5>Sarah & Luke</h5>
+          <span>Anniversary Dinner</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"From the truffle pasta to the lava cake, every dish was a work of art. The sommelier's wine pairing elevated the whole experience. Will absolutely return!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AP</div>
+        <div class="author-info">
+          <h5>Amanda Pierce</h5>
+          <span>Regular Guest</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reservation">
+  <div class="reservation-inner">
+    <div class="reservation-text">
+      <span class="section-tag">Reservations</span>
+      <h2 class="section-title" style="color:#fff;">Reserve Your <span>Table</span></h2>
+      <p class="section-sub">Join us for an extraordinary dining experience. We recommend booking at least 3 days in advance for weekend evenings.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <div><h5>Call Us</h5><span>+1 (555) 123-4567</span></div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div><h5>Email</h5><span>reservations@savor.com</span></div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div><h5>Address</h5><span>42 Gourmet Lane, New York, NY 10001</span></div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-clock"></i>
+          <div><h5>Hours</h5><span>Tue–Sun: 5:30 PM – 11:00 PM</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="reservation-form">
+      <h3>Book a Table</h3>
+      <form id="reservationForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John" required/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Doe" required/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="john@email.com" required/>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+1 555 000 0000"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" required/>
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select required>
+              <option value="">Select time</option>
+              <option>5:30 PM</option>
+              <option>6:00 PM</option>
+              <option>6:30 PM</option>
+              <option>7:00 PM</option>
+              <option>7:30 PM</option>
+              <option>8:00 PM</option>
+              <option>8:30 PM</option>
+              <option>9:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Number of Guests</label>
+          <select required>
+            <option value="">Select guests</option>
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5 Guests</option>
+            <option>6+ Guests (call us)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea rows="3" placeholder="Allergies, celebrations, dietary requirements..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Confirm Reservation <i class="fas fa-check"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">Sav<span>or</span></a>
+      <p>A celebration of exceptional cuisine, fine wines, and unforgettable moments. Crafted for those who appreciate the finer things in life.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-facebook"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-tripadvisor"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reservation">Reservations</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Dining</h4>
+      <ul>
+        <li><a href="#">Tasting Menu</a></li>
+        <li><a href="#">Wine List</a></li>
+        <li><a href="#">Private Dining</a></li>
+        <li><a href="#">Chef's Table</a></li>
+        <li><a href="#">Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <ul>
+        <li><a href="#">Mon: Closed</a></li>
+        <li><a href="#">Tue–Thu: 5:30–10 PM</a></li>
+        <li><a href="#">Fri–Sat: 5:30–11 PM</a></li>
+        <li><a href="#">Sun: 5:30–9 PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 <span>Savor Fine Dining</span>. All rights reserved.</p>
+    <p>Made with <span>♥</span> for food lovers</p>
+  </div>
+</footer>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
